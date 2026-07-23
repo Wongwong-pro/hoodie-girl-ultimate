@@ -1,4 +1,9 @@
+const fs = require("node:fs");
 const path = require("node:path");
+
+const localElectronDist = path.join(__dirname, "node_modules", "electron", "dist");
+const useLocalElectronDist =
+  process.env.CI !== "true" && fs.existsSync(path.join(localElectronDist, "electron.exe"));
 
 module.exports = {
   appId: "io.github.hoodiegirl.ultimate",
@@ -17,7 +22,11 @@ module.exports = {
     "LICENSE",
     "README.md"
   ],
-  electronDist: async () => path.join(__dirname, "node_modules", "electron", "dist"),
+  ...(useLocalElectronDist
+    ? {
+        electronDist: async () => localElectronDist
+      }
+    : {}),
   win: {
     icon: "assets/pet/icon.ico",
     target: ["portable"],
