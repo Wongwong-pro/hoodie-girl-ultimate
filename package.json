@@ -1,0 +1,29 @@
+{
+  "name": "hoodie-girl-ultimate",
+  "version": "1.0.0",
+  "description": "A portable transparent desktop pet with Codex animations and random lifestyle activities.",
+  "main": "src/main.cjs",
+  "type": "module",
+  "author": "Hoodie Girl Ultimate contributors",
+  "license": "MIT",
+  "private": false,
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "smoke": "electron . --smoke-test",
+    "smoke:auto": "electron . --smoke-auto-test",
+    "test": "node --test",
+    "verify": "node scripts/verify-assets.mjs",
+    "build:dir": "node scripts/verify-assets.mjs && electron-builder --config electron-builder.config.cjs --win --dir",
+    "build:portable": "node scripts/verify-assets.mjs && electron-builder --config electron-builder.config.cjs --win portable",
+    "build": "node --test && node scripts/verify-assets.mjs && electron-builder --config electron-builder.config.cjs --win --dir"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "electron": "43.2.0",
+    "electron-builder": "26.15.3"
+  }
+}

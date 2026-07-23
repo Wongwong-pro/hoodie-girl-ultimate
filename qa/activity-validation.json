@@ -1,0 +1,280 @@
+{
+  "ok": true,
+  "atlas": "G:\\CodexPets\\hoodie-girl-ultimate\\assets\\pet\\activities.webp",
+  "width": 1536,
+  "height": 1040,
+  "mode": "RGBA",
+  "errors": [],
+  "rows": [
+    {
+      "state": "nap",
+      "row": 0,
+      "cells": [
+        {
+          "column": 0,
+          "visible_pixels": 10342,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 1,
+          "visible_pixels": 10087,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 2,
+          "visible_pixels": 9813,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 3,
+          "visible_pixels": 9337,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 4,
+          "visible_pixels": 9308,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 5,
+          "visible_pixels": 9982,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 6,
+          "visible_pixels": 10050,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 7,
+          "visible_pixels": 10070,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        }
+      ]
+    },
+    {
+      "state": "doze",
+      "row": 1,
+      "cells": [
+        {
+          "column": 0,
+          "visible_pixels": 12121,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 1,
+          "visible_pixels": 11576,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 2,
+          "visible_pixels": 11052,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 3,
+          "visible_pixels": 10658,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 4,
+          "visible_pixels": 10273,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 5,
+          "visible_pixels": 10207,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 6,
+          "visible_pixels": 10610,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 7,
+          "visible_pixels": 11208,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        }
+      ]
+    },
+    {
+      "state": "tv",
+      "row": 2,
+      "cells": [
+        {
+          "column": 0,
+          "visible_pixels": 16862,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 1,
+          "visible_pixels": 17252,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 2,
+          "visible_pixels": 16887,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 3,
+          "visible_pixels": 16948,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 4,
+          "visible_pixels": 16751,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 5,
+          "visible_pixels": 16802,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 6,
+          "visible_pixels": 16886,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 7,
+          "visible_pixels": 16667,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        }
+      ]
+    },
+    {
+      "state": "feast",
+      "row": 3,
+      "cells": [
+        {
+          "column": 0,
+          "visible_pixels": 8812,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 1,
+          "visible_pixels": 8792,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 2,
+          "visible_pixels": 8709,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 3,
+          "visible_pixels": 8734,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 4,
+          "visible_pixels": 8853,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 5,
+          "visible_pixels": 8786,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 6,
+          "visible_pixels": 8745,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 7,
+          "visible_pixels": 8781,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        }
+      ]
+    },
+    {
+      "state": "nails",
+      "row": 4,
+      "cells": [
+        {
+          "column": 0,
+          "visible_pixels": 8676,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 1,
+          "visible_pixels": 8659,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 2,
+          "visible_pixels": 8643,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 3,
+          "visible_pixels": 8901,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 4,
+          "visible_pixels": 8813,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 5,
+          "visible_pixels": 8602,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 6,
+          "visible_pixels": 8597,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        },
+        {
+          "column": 7,
+          "visible_pixels": 8645,
+          "edge_pixels": 0,
+          "visible_blue_pixels": 0
+        }
+      ]
+    }
+  ]
+}

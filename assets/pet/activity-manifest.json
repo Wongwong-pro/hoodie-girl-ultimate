@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "atlas": "activities.webp",
+  "cellWidth": 192,
+  "cellHeight": 208,
+  "columns": 8,
+  "rows": 5,
+  "inactivityMs": 10000,
+  "states": {
+    "nap": {
+      "label": "小憩",
+      "row": 0,
+      "frames": 8,
+      "fps": 5.0,
+      "durationMs": 10000,
+      "loop": true
+    },
+    "doze": {
+      "label": "打盹",
+      "row": 1,
+      "frames": 8,
+      "fps": 4.0,
+      "durationMs": 12000,
+      "loop": true
+    },
+    "tv": {
+      "label": "看电视",
+      "row": 2,
+      "frames": 8,
+      "fps": 5.0,
+      "durationMs": 14000,
+      "loop": true
+    },
+    "feast": {
+      "label": "吃大餐",
+      "row": 3,
+      "frames": 8,
+      "fps": 5.5,
+      "durationMs": 12000,
+      "loop": true
+    },
+    "nails": {
+      "label": "做美甲",
+      "row": 4,
+      "frames": 8,
+      "fps": 5.0,
+      "durationMs": 13000,
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+release/
+.pnpm-store/
+.npm-cache/
+.electron-cache/
+.electron-builder-cache/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+assets/activity/source/*-transparent.png
+assets/activity/strips/
+assets/activity/frames/

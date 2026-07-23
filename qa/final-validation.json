@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "version": "1.0.0",
+  "validatedAt": "2026-07-23",
+  "tests": {
+    "idleController": {
+      "ok": true,
+      "passed": 4,
+      "failed": 0
+    },
+    "assetVerification": {
+      "ok": true,
+      "codexSpriteVersionNumber": 2,
+      "activityAtlasWidth": 1536,
+      "activityAtlasHeight": 1040,
+      "activityRows": 5,
+      "framesPerActivity": 8
+    },
+    "developmentSmoke": {
+      "ok": true,
+      "visibleCanvasPixels": 8645,
+      "state": "nails"
+    },
+    "developmentTenSecondIdle": {
+      "ok": true,
+      "visibleCanvasPixels": 8812,
+      "selectedState": "feast"
+    },
+    "packagedTenSecondIdle": {
+      "ok": true,
+      "exitCode": 0,
+      "selectedState": "tv",
+      "screenshot": "qa/packaged-final/runtime-auto-smoke.png"
+    },
+    "portableZipRoundTrip": {
+      "ok": true,
+      "exitCode": 0,
+      "archiveExtractedAndExecuted": true,
+      "temporaryExtractionRemoved": true
+    }
+  },
+  "release": {
+    "directoryExe": {
+      "path": "release/win-unpacked/Hoodie Girl Ultimate.exe",
+      "bytes": 225616896,
+      "sha256": "B1DD937BCA377F2015FE7790C4EA17462A1C0CD355C890F341614260D52E2CDC"
+    },
+    "transferZip": {
+      "path": "release/Hoodie-Girl-Ultimate-1.0.0-windows-x64.zip",
+      "bytes": 134507622,
+      "sha256": "88D960333ED61609A32D584AE37D087A7D7F6E6E5E6DE2F8A754410C41D55D9F"
+    },
+    "appAsarSha256": "E3D90AC0B265B941D37FD9E0D07D6F36712758265D03EF74E30F04C8D24191E7",
+    "singleFilePortableExe": {
+      "configured": true,
+      "githubActionsConfigured": true,
+      "localStatus": "deferred",
+      "reason": "The NSIS helper download timed out against GitHub; the tested portable directory EXE and ZIP were produced locally."
+    }
+  },
+  "warnings": [
+    "The locally produced open-source executable is unsigned and may show a Windows SmartScreen warning.",
+    "The whole win-unpacked directory must stay together; use the tested ZIP when transferring to another PC."
+  ]
+}

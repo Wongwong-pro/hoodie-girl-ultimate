@@ -1,0 +1,48 @@
+name: Build Windows Portable EXE
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm test
+
+      - name: Verify assets
+        run: pnpm verify
+
+      - name: Build portable EXE
+        run: pnpm build:portable
+
+      - name: Upload portable EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoodie-girl-ultimate-windows-portable
+          path: release/*.exe
+          if-no-files-found: error
