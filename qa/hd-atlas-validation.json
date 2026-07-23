@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "scale": 2,
+  "resampling": "per-cell LANCZOS plus light unsharp mask",
+  "atlases": [
+    {
+      "source": "spritesheet.webp",
+      "output": "spritesheet-hd.webp",
+      "width": 3072,
+      "height": 4576,
+      "cellWidth": 384,
+      "cellHeight": 416,
+      "columns": 8,
+      "rows": 11,
+      "bytes": 5226756
+    },
+    {
+      "source": "activities.webp",
+      "output": "activities-hd.webp",
+      "width": 3072,
+      "height": 2080,
+      "cellWidth": 384,
+      "cellHeight": 416,
+      "columns": 8,
+      "rows": 5,
+      "bytes": 3559948
+    }
+  ]
+}

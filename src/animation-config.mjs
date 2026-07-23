@@ -1,5 +1,8 @@
 export const CELL_WIDTH = 192;
 export const CELL_HEIGHT = 208;
+export const RUNTIME_SCALE = 2;
+export const RUNTIME_CELL_WIDTH = CELL_WIDTH * RUNTIME_SCALE;
+export const RUNTIME_CELL_HEIGHT = CELL_HEIGHT * RUNTIME_SCALE;
 
 export const STANDARD_STATES = Object.freeze({
   idle: { atlas: "codex", row: 0, frames: 6, fps: 4, loop: true },

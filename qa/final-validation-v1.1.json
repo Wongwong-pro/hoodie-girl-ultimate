@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "version": "1.1.0",
+  "validatedAt": "2026-07-23T09:42:00+08:00",
+  "tests": {
+    "node": {
+      "passed": 4,
+      "failed": 0
+    },
+    "assetVerification": true,
+    "codexV2AtlasValidation": true,
+    "zipCrc": true,
+    "zipEntries": 23
+  },
+  "hdRuntime": {
+    "scale": 2,
+    "cellWidth": 384,
+    "cellHeight": 416,
+    "spritesheet": {
+      "width": 3072,
+      "height": 4576
+    },
+    "activities": {
+      "width": 3072,
+      "height": 2080
+    },
+    "depthTreatment": "layered runtime drop shadow with high-quality canvas smoothing"
+  },
+  "dragRegression": {
+    "strategy": "absolute pointer anchor, requestAnimationFrame move coalescing, state-change deduplication",
+    "developmentMinimumCanvasPixels": 35252,
+    "developmentSamples": 18,
+    "packagedScreenshotVisiblePixels": 24036,
+    "packagedScreenshot": "qa/final-v1.1-packaged/runtime-drag-smoke.png",
+    "passed": true
+  },
+  "idleRegression": {
+    "inactivityMs": 10000,
+    "packagedScreenshotVisiblePixels": 24616,
+    "packagedScreenshot": "qa/final-v1.1-packaged/runtime-auto-smoke.png",
+    "passed": true
+  },
+  "codexInstall": {
+    "newId": "hoodie-girl-ultimate",
+    "newDisplayName": "Hoodie Girl Ultimate",
+    "newPath": "C:/Users/Administrator/.codex/pets/hoodie-girl-ultimate",
+    "originalPathPreserved": "C:/Users/Administrator/.codex/pets/hoodie-girl",
+    "passed": true
+  },
+  "release": {
+    "exe": "release/win-unpacked/Hoodie Girl Ultimate.exe",
+    "exeSha256": "9591B212DD512DA6F5E0233BF0F7108DC9701CCEDD2149239AB31CB7584C1181",
+    "zip": "release/Hoodie-Girl-Ultimate-1.1.0-windows-x64.zip",
+    "zipSha256": "9A9D4B6A1EA06DA07B088F160FF118AFDCEF25042CD84B1CC0080C73F1862C87",
+    "asarSha256": "1B4DFE2B7C07070192D3A265BA04F5EDFCBAF97C5C24D6E204CC10558C5F8ECD"
+  }
+}

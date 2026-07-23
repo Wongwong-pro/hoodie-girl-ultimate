@@ -41,6 +41,14 @@ body {
   max-height: 100%;
   object-fit: contain;
   pointer-events: auto;
+  image-rendering: auto;
+  filter: drop-shadow(0 6px 4px rgb(12 15 20 / 24%)) drop-shadow(0 1px 0 rgb(255 255 255 / 38%));
+  transform: translateZ(0);
+  will-change: filter, transform;
+}
+
+#stage.dragging #pet {
+  filter: drop-shadow(0 8px 5px rgb(12 15 20 / 30%)) drop-shadow(0 1px 0 rgb(255 255 255 / 42%));
 }
 
 .sr-only {

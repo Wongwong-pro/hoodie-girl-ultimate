@@ -9,13 +9,15 @@ const WINDOW_WIDTH = 300;
 const WINDOW_HEIGHT = 300;
 const isSmokeTest = process.argv.includes("--smoke-test");
 const isAutoSmokeTest = process.argv.includes("--smoke-auto-test");
-const isTestMode = isSmokeTest || isAutoSmokeTest;
+const isDragSmokeTest = process.argv.includes("--smoke-drag-test");
+const isTestMode = isSmokeTest || isAutoSmokeTest || isDragSmokeTest;
 
 let petWindow = null;
 let tray = null;
 let quitting = false;
 let autoActivities = true;
 let currentState = "idle";
+let dragSession = null;
 
 const labels = {
   idle: "Idle",
@@ -79,6 +81,56 @@ function initialPosition() {
   };
 }
 
+function rendererDiagnostics() {
+  return petWindow.webContents.executeJavaScript(`({
+    readyState: document.readyState,
+    status: document.querySelector('#status')?.textContent,
+    debug: window.petDebug,
+    canvasPixels: (() => {
+      const canvas = document.querySelector('#pet');
+      const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+      let visible = 0;
+      for (let index = 3; index < data.length; index += 4) if (data[index] > 0) visible += 1;
+      return visible;
+    })()
+  })`);
+}
+
+async function waitForRendererReady() {
+  for (let attempt = 0; attempt < 80; attempt += 1) {
+    const ready = await petWindow.webContents.executeJavaScript("Boolean(window.petDebug?.ready)");
+    if (ready) return;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  throw new Error("Renderer did not become ready for smoke testing");
+}
+
+async function runDragSmokeTest() {
+  await waitForRendererReady();
+  sendCommand({ type: "play", state: "running-right", temporary: false });
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  const [startX, startY] = petWindow.getPosition();
+  const samples = [];
+  let midMotionImage = null;
+
+  for (let step = 1; step <= 18; step += 1) {
+    petWindow.setPosition(startX - step * 3, startY, false);
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    const diagnostics = await rendererDiagnostics();
+    samples.push(diagnostics.canvasPixels);
+    if (step === 9) midMotionImage = await petWindow.capturePage();
+  }
+
+  const smokeOutputDir = process.env.PET_SMOKE_OUTPUT || path.join(ROOT, "qa");
+  fs.mkdirSync(smokeOutputDir, { recursive: true });
+  const output = path.join(smokeOutputDir, "runtime-drag-smoke.png");
+  fs.writeFileSync(output, midMotionImage.toPNG());
+  console.log(`Drag smoke diagnostics: ${JSON.stringify({ minCanvasPixels: Math.min(...samples), samples })}`);
+  console.log(`Smoke screenshot: ${output}`);
+  quitting = true;
+  app.quit();
+}
+
 function createWindow() {
   const position = initialPosition();
   petWindow = new BrowserWindow({
@@ -101,7 +153,8 @@ function createWindow() {
       preload: PRELOAD_PATH,
       contextIsolation: true,
       nodeIntegration: false,
-      devTools: process.argv.includes("--dev")
+      devTools: process.argv.includes("--dev"),
+      backgroundThrottling: false
     }
   });
 
@@ -125,20 +178,13 @@ function createWindow() {
 
   if (isTestMode) {
     petWindow.webContents.once("did-finish-load", () => {
+      if (isDragSmokeTest) {
+        void runDragSmokeTest();
+        return;
+      }
       if (isSmokeTest) sendCommand({ type: "play", state: "nails" });
       setTimeout(async () => {
-        const diagnostics = await petWindow.webContents.executeJavaScript(`({
-          readyState: document.readyState,
-          status: document.querySelector('#status')?.textContent,
-          debug: window.petDebug,
-          canvasPixels: (() => {
-            const canvas = document.querySelector('#pet');
-            const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
-            let visible = 0;
-            for (let index = 3; index < data.length; index += 4) if (data[index] > 0) visible += 1;
-            return visible;
-          })()
-        })`);
+        const diagnostics = await rendererDiagnostics();
         console.log(`Smoke diagnostics: ${JSON.stringify(diagnostics)}`);
         const image = await petWindow.capturePage();
         const smokeOutputDir = process.env.PET_SMOKE_OUTPUT || path.join(ROOT, "qa");
@@ -168,17 +214,36 @@ function createTray() {
   });
 }
 
-ipcMain.on("pet:move-by", (_event, payload) => {
+ipcMain.on("pet:drag-start", (_event, payload) => {
   if (!petWindow || petWindow.isDestroyed()) return;
-  const [x, y] = petWindow.getPosition();
-  const bounds = screen.getDisplayNearestPoint({ x, y }).workArea;
-  const nextX = Math.max(bounds.x, Math.min(bounds.x + bounds.width - WINDOW_WIDTH, x + Math.round(payload.deltaX)));
-  const nextY = Math.max(bounds.y, Math.min(bounds.y + bounds.height - WINDOW_HEIGHT, y + Math.round(payload.deltaY)));
+  if (!Number.isFinite(payload.screenX) || !Number.isFinite(payload.screenY)) return;
+  const [windowX, windowY] = petWindow.getPosition();
+  dragSession = {
+    pointerX: payload.screenX,
+    pointerY: payload.screenY,
+    windowX,
+    windowY
+  };
+});
+
+ipcMain.on("pet:drag-move", (_event, payload) => {
+  if (!petWindow || petWindow.isDestroyed() || !dragSession) return;
+  if (!Number.isFinite(payload.screenX) || !Number.isFinite(payload.screenY)) return;
+  const targetX = dragSession.windowX + Math.round(payload.screenX - dragSession.pointerX);
+  const targetY = dragSession.windowY + Math.round(payload.screenY - dragSession.pointerY);
+  const bounds = screen.getDisplayNearestPoint({ x: targetX, y: targetY }).workArea;
+  const nextX = Math.max(bounds.x, Math.min(bounds.x + bounds.width - WINDOW_WIDTH, targetX));
+  const nextY = Math.max(bounds.y, Math.min(bounds.y + bounds.height - WINDOW_HEIGHT, targetY));
   petWindow.setPosition(nextX, nextY, false);
+});
+
+ipcMain.on("pet:drag-end", () => {
+  dragSession = null;
 });
 
 ipcMain.on("pet:show-menu", () => buildMenu().popup({ window: petWindow }));
 ipcMain.on("pet:current-state", (_event, state) => {
+  if (currentState === state) return;
   currentState = state;
   if (tray) tray.setContextMenu(buildMenu());
 });

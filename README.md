@@ -6,7 +6,7 @@
 
 ## 功能
 
-- 透明、无边框、始终置顶的桌面宠物窗口。
+- 透明、无边框、始终置顶的桌面宠物窗口，使用 2 倍高清运行图集和轻量立体阴影。
 - 单击挥手，双击跳跃，拖拽时根据方向播放左右奔跑。
 - 10 秒没有鼠标操作后，随机播放小憩、打盹、看电视、吃大餐或做美甲。
 - 右键菜单可立即选择状态、开关自动随机动作或退出。
@@ -53,7 +53,7 @@ release/win-unpacked/Hoodie Girl Ultimate.exe
 pnpm run build:portable
 ```
 
-单文件输出为 `release/Hoodie Girl Ultimate-1.0.0-portable.exe`。未签名的开源 EXE 初次启动时可能触发 Windows SmartScreen 提示。
+单文件输出为 `release/Hoodie Girl Ultimate-1.1.0-portable.exe`。未签名的开源 EXE 初次启动时可能触发 Windows SmartScreen 提示。
 
 ## 操作
 
@@ -73,17 +73,20 @@ pnpm test
 pnpm verify
 pnpm smoke
 pnpm run smoke:auto
+pnpm run smoke:drag
 ```
 
-`smoke:auto` 会实际等待 10 秒，确认随机生活动作能够进入并渲染。
+`smoke:auto` 会实际等待 10 秒，确认随机生活动作能够进入并渲染。`smoke:drag` 会在窗口连续移动期间逐帧检查右跑动画不为空。
 
 ## Codex 宠物资源
 
 Codex v2 文件位于 `assets/pet/pet.json` 和 `assets/pet/spritesheet.webp`。复制到下面的目录即可作为 Codex 自定义宠物使用：
 
 ```text
-%USERPROFILE%/.codex/pets/hoodie-girl/
+%USERPROFILE%/.codex/pets/hoodie-girl-ultimate/
 ```
+
+该目录与原有的 `%USERPROFILE%/.codex/pets/hoodie-girl/` 并行存在，不会覆盖或删除原宠物。
 
 生活动作使用独立的 `assets/pet/activities.webp`，不会改变 Codex 的标准 8x11 图集协议。
 

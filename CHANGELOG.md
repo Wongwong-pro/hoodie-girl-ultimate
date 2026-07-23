@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 - 2026-07-23
+
+- Added per-cell 2x HD runtime atlases and high-quality canvas rendering.
+- Added a restrained layered shadow treatment for clearer depth on the desktop.
+- Reworked drag movement around an absolute pointer anchor with frame-coalesced IPC.
+- Prevented repeated animation resets and tray-menu rebuilds while dragging.
+- Added a moving-window drag smoke test and parallel Codex installation identity.
+
 ## 1.0.0 - 2026-07-23
 
 - Added the portable Electron desktop pet application.

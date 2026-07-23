@@ -1,4 +1,9 @@
-import { ALL_STATES, CELL_HEIGHT, CELL_WIDTH, LIFESTYLE_STATES } from "../animation-config.mjs";
+import {
+  ALL_STATES,
+  LIFESTYLE_STATES,
+  RUNTIME_CELL_HEIGHT,
+  RUNTIME_CELL_WIDTH
+} from "../animation-config.mjs";
 import { IdleActivityController } from "../idle-controller.mjs";
 
 const canvas = document.querySelector("#pet");
@@ -7,9 +12,12 @@ const stage = document.querySelector("#stage");
 const status = document.querySelector("#status");
 
 const atlasUrls = {
-  codex: new URL("../../assets/pet/spritesheet.webp", import.meta.url).href,
-  activities: new URL("../../assets/pet/activities.webp", import.meta.url).href
+  codex: new URL("../../assets/pet/spritesheet-hd.webp", import.meta.url).href,
+  activities: new URL("../../assets/pet/activities-hd.webp", import.meta.url).href
 };
+
+context.imageSmoothingEnabled = true;
+context.imageSmoothingQuality = "high";
 
 window.petDebug = {
   atlasUrls,
@@ -28,6 +36,8 @@ let pointerStart = null;
 let lastPointer = null;
 let suppressClick = false;
 let singleClickTimer = null;
+let pendingDragPoint = null;
+let dragMoveRequest = null;
 
 const activityLabels = {
   nap: "Nap",
@@ -49,8 +59,9 @@ function loadImage(name, url) {
   });
 }
 
-function setState(name, { temporary = false, resetIdle = true } = {}) {
+function setState(name, { temporary = false, resetIdle = true, restart = true } = {}) {
   if (!ALL_STATES[name]) return;
+  if (!restart && currentState === name) return;
   if (returnTimer) {
     clearTimeout(returnTimer);
     returnTimer = null;
@@ -76,6 +87,19 @@ function chooseRandomActivity() {
   idleController.trigger();
 }
 
+function flushDragMove() {
+  dragMoveRequest = null;
+  if (!pendingDragPoint) return;
+  const point = pendingDragPoint;
+  pendingDragPoint = null;
+  window.petAPI.updateDrag(point.x, point.y);
+}
+
+function queueDragMove(x, y) {
+  pendingDragPoint = { x, y };
+  if (dragMoveRequest === null) dragMoveRequest = requestAnimationFrame(flushDragMove);
+}
+
 const activities = Object.entries(LIFESTYLE_STATES).map(([name, definition]) => ({
   name,
   durationMs: definition.durationMs
@@ -97,17 +121,17 @@ function render(now) {
     const frame = definition.loop
       ? rawFrame % definition.frames
       : Math.min(definition.frames - 1, rawFrame);
-    context.clearRect(0, 0, CELL_WIDTH, CELL_HEIGHT);
+    context.clearRect(0, 0, RUNTIME_CELL_WIDTH, RUNTIME_CELL_HEIGHT);
     context.drawImage(
       image,
-      frame * CELL_WIDTH,
-      definition.row * CELL_HEIGHT,
-      CELL_WIDTH,
-      CELL_HEIGHT,
+      frame * RUNTIME_CELL_WIDTH,
+      definition.row * RUNTIME_CELL_HEIGHT,
+      RUNTIME_CELL_WIDTH,
+      RUNTIME_CELL_HEIGHT,
       0,
       0,
-      CELL_WIDTH,
-      CELL_HEIGHT
+      RUNTIME_CELL_WIDTH,
+      RUNTIME_CELL_HEIGHT
     );
   }
   requestAnimationFrame(render);
@@ -125,6 +149,7 @@ stage.addEventListener("pointerdown", (event) => {
   stage.setPointerCapture(event.pointerId);
   pointerStart = { x: event.screenX, y: event.screenY };
   lastPointer = { ...pointerStart };
+  window.petAPI.beginDrag(event.screenX, event.screenY);
   dragging = false;
   suppressClick = false;
 });
@@ -138,11 +163,16 @@ stage.addEventListener("pointermove", (event) => {
     stage.classList.add("dragging");
   }
   if (!dragging) return;
+  idleController.touch();
   const deltaX = event.screenX - lastPointer.x;
-  const deltaY = event.screenY - lastPointer.y;
-  if (deltaX !== 0 || deltaY !== 0) {
-    window.petAPI.moveBy(deltaX, deltaY);
-    setState(deltaX < 0 ? "running-left" : "running-right", { resetIdle: false });
+  if (event.screenX !== lastPointer.x || event.screenY !== lastPointer.y) {
+    queueDragMove(event.screenX, event.screenY);
+    if (deltaX !== 0) {
+      setState(deltaX < 0 ? "running-left" : "running-right", {
+        resetIdle: false,
+        restart: false
+      });
+    }
   }
   lastPointer = { x: event.screenX, y: event.screenY };
 });
@@ -150,6 +180,12 @@ stage.addEventListener("pointermove", (event) => {
 function finishPointer(event) {
   if (!pointerStart) return;
   if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+  if (dragMoveRequest !== null) {
+    cancelAnimationFrame(dragMoveRequest);
+    dragMoveRequest = null;
+  }
+  flushDragMove();
+  window.petAPI.endDrag();
   pointerStart = null;
   lastPointer = null;
   if (dragging) {
@@ -183,7 +219,11 @@ stage.addEventListener("contextmenu", (event) => {
 });
 
 window.petAPI.onCommand((command) => {
-  if (command.type === "play") setState(command.state, { temporary: command.state !== "idle" });
+  if (command.type === "play") {
+    setState(command.state, {
+      temporary: command.temporary ?? command.state !== "idle"
+    });
+  }
   if (command.type === "random-now") chooseRandomActivity();
   if (command.type === "set-auto") idleController.setEnabled(command.enabled);
 });

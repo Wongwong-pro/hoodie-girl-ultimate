@@ -1,7 +1,9 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("petAPI", {
-  moveBy: (deltaX, deltaY) => ipcRenderer.send("pet:move-by", { deltaX, deltaY }),
+  beginDrag: (screenX, screenY) => ipcRenderer.send("pet:drag-start", { screenX, screenY }),
+  updateDrag: (screenX, screenY) => ipcRenderer.send("pet:drag-move", { screenX, screenY }),
+  endDrag: () => ipcRenderer.send("pet:drag-end"),
   showContextMenu: () => ipcRenderer.send("pet:show-menu"),
   setCurrentState: (state) => ipcRenderer.send("pet:current-state", state),
   onCommand: (listener) => {
